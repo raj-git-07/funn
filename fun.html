@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crazy Fun Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(-45deg,#ff0080,#7928ca,#00d4ff,#00ff88);
+    background-size:400% 400%;
+    animation:bgMove 8s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    font-size:4rem;
+    color:white;
+    text-shadow:0 0 20px yellow;
+    animation:dance .8s infinite alternate;
+}
+
+@keyframes dance{
+    from{transform:rotate(-5deg) scale(1);}
+    to{transform:rotate(5deg) scale(1.1);}
+}
+
+button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:20px;
+    cursor:pointer;
+    background:white;
+    color:#ff0080;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#joke{
+    margin-top:20px;
+    color:white;
+    font-size:24px;
+    text-align:center;
+    width:80%;
+}
+
+.emoji{
+    position:absolute;
+    font-size:40px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(720deg);
+    }
+}
+
+#surprise{
+    position:absolute;
+    font-size:100px;
+    display:none;
+    animation:spin 2s infinite linear;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 CRAZY FUN ZONE 🎉</h1>
+
+<button onclick="showJoke()">CLICK FOR FUN</button>
+
+<div id="joke">Ready for madness? 😆</div>
+
+<div id="surprise">🦄</div>
+
+<script>
+
+const jokes = [
+"😂 Why don’t skeletons fight? They don't have the guts!",
+"🚀 You clicked the button. Humanity is proud.",
+"🍕 Pizza loves you more than your WiFi.",
+"🐱 Your cat secretly runs the internet.",
+"🦖 T-Rex can't clap. Think about it.",
+"🤯 Brain loading... please wait...",
+"👽 Aliens viewed your profile and left."
+];
+
+function showJoke(){
+    document.getElementById("joke").innerHTML =
+    jokes[Math.floor(Math.random()*jokes.length)];
+
+    document.body.style.filter =
+    `hue-rotate(${Math.random()*360}deg)`;
+
+    let surprise=document.getElementById("surprise");
+    surprise.style.display="block";
+
+    setTimeout(()=>{
+        surprise.style.display="none";
+    },3000);
+}
+
+const emojis=["😂","🎉","🔥","🚀","🦄","💎","😎","🍕","🌈","🎮"];
+
+function createEmoji(){
+    let emoji=document.createElement("div");
+    emoji.className="emoji";
+    emoji.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+    emoji.style.left=Math.random()*100+"vw";
+    emoji.style.animationDuration=(Math.random()*5+4)+"s";
+
+    document.body.appendChild(emoji);
+
+    setTimeout(()=>{
+        emoji.remove();
+    },9000);
+}
+
+setInterval(createEmoji,300);
+
+document.addEventListener("click",()=>{
+    document.body.style.background=
+    `hsl(${Math.random()*360},100%,60%)`;
+});
+</script>
+
+</body>
+</html>
